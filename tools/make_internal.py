@@ -11,6 +11,8 @@ rep('<head>\n', '<head>\n<base href="/">\n<meta name="robots" content="noindex, 
 rep("<title>Build Studio — Zak&#39;s Building Group</title>", "<title>Build Studio (Internal) — Zak&#39;s Building Group</title>")
 rep('Build Studio</span>', 'Build Studio <span style="display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;background:#1d2227;color:#fff;font-size:11px;font-weight:700;letter-spacing:.4px;vertical-align:middle">INTERNAL</span></span>')
 rep("internal:!1,", "internal:!0,")
+# Staff visits are not sent to HubSpot analytics
+rep('<!-- Start of HubSpot Embed Code -->\n<script type="text/javascript" id="hs-script-loader" async defer src="//js-na3.hs-scripts.com/342782801.js"></script>\n<!-- End of HubSpot Embed Code -->\n', "")
 (root / "internal").mkdir(exist_ok=True)
 (root / "internal" / "index.html").write_text(s, encoding="utf-8")
 print("internal/index.html written")
